@@ -20,7 +20,7 @@ call with its new one, under "Coming from version 1".
 - Nothing to call from the UART's interrupt or from the main loop.
 - Waits and the mutex go through [osal](https://github.com/nimaltd/osal), for bare
   metal, FreeRTOS and ThreadX.
-- The repository is called fingerprint-sm25. It was Fingerprint-SM25-, and the old
+- The repository is called sm25. It was Fingerprint-SM25-, and the old
   address leads to it.
 - The licence is Apache 2.0.
 

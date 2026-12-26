@@ -8,7 +8,7 @@ name: sm25
 version: 2.0.0
 version_header: src/sm25_version.h
 description: SM25 fingerprint module on a UART, to identify, verify and enroll fingers, on the STM32 HAL
-repository: https://github.com/nimaltd/fingerprint-sm25
+repository: https://github.com/nimaltd/sm25
 license: Apache-2.0
 
 # The projects it is installed into: STM32, made by CubeMX.

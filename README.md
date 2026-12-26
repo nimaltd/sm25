@@ -1,7 +1,7 @@
-# 👆 fingerprint-sm25
+# 👆 sm25
 
-[![CI](https://github.com/nimaltd/fingerprint-sm25/actions/workflows/ci.yml/badge.svg)](https://github.com/nimaltd/fingerprint-sm25/actions/workflows/ci.yml)
-[![Stars](https://img.shields.io/github/stars/nimaltd/fingerprint-sm25?style=social)](https://github.com/nimaltd/fingerprint-sm25)
+[![CI](https://github.com/nimaltd/sm25/actions/workflows/ci.yml/badge.svg)](https://github.com/nimaltd/sm25/actions/workflows/ci.yml)
+[![Stars](https://img.shields.io/github/stars/nimaltd/sm25?style=social)](https://github.com/nimaltd/sm25)
 [![License](https://img.shields.io/badge/license-Apache--2.0-blue)](LICENSE.md)
 
 The SM25 optical fingerprint module from CAMA, on a UART, written in C for the STM32 HAL.
@@ -52,20 +52,20 @@ Get it once per machine from [its releases page](https://github.com/nimaltd/libN
 Then, from the root of your STM32 project:
 
 ```bash
-libnima nimaltd/fingerprint-sm25
+libnima nimaltd/sm25
 ```
 
 sm25 waits and locks through [osal](https://github.com/nimaltd/osal), so with an RTOS the wait sleeps and other threads run. libNIMA puts osal in first, and asks for its folder like any library. If another library already brought osal into your project, that copy is kept and nothing is asked.
 
 ### From a downloaded zip
 
-Downloaded this repository with **Code**, **Download ZIP**? Give libNIMA the zip in place of `nimaltd/fingerprint-sm25`, with no need to unpack it:
+Downloaded this repository with **Code**, **Download ZIP**? Give libNIMA the zip in place of `nimaltd/sm25`, with no need to unpack it:
 
 ```bash
-libnima D:/Downloads/fingerprint-sm25-main.zip
+libnima D:/Downloads/sm25-main.zip
 ```
 
-Only the files the library needs are copied into your project, and the zip is left alone. An unpacked folder works the same way. On a machine with no internet, give it the osal zip as well, `libnima D:/Downloads/fingerprint-sm25-main.zip D:/Downloads/osal-main.zip`, so it does not try to fetch osal. [libNIMA's README](https://github.com/nimaltd/libNIMA#using-it) has every option, and how to install on a machine with no internet at all.
+Only the files the library needs are copied into your project, and the zip is left alone. An unpacked folder works the same way. On a machine with no internet, give it the osal zip as well, `libnima D:/Downloads/sm25-main.zip D:/Downloads/osal-main.zip`, so it does not try to fetch osal. [libNIMA's README](https://github.com/nimaltd/libNIMA#using-it) has every option, and how to install on a machine with no internet at all.
 
 ### Updating, and pinning a version
 
@@ -74,7 +74,7 @@ Run the same command again. Every file is replaced, and one you changed is saved
 By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit:
 
 ```bash
-libnima nimaltd/fingerprint-sm25 --ref 0f1c07a
+libnima nimaltd/sm25 --ref 0f1c07a
 ```
 
 ### Or copy the files in by hand
@@ -89,7 +89,7 @@ If you keep this repository as a submodule rather than installing it:
 
 ```cmake
 add_subdirectory(osal)     # sm25 needs it, and links it for you
-add_subdirectory(fingerprint-sm25)
+add_subdirectory(sm25)
 target_link_libraries(${CMAKE_PROJECT_NAME} nimaltd::sm25)
 ```
 
@@ -351,7 +351,7 @@ ctest --test-dir test/build --output-on-failure
 
 ## ⬆️ Coming from version 1
 
-Version 1 is kept as the release [v1.0.0](https://github.com/nimaltd/fingerprint-sm25/releases/tag/v1.0.0), for a project that stays on it.
+Version 1 is kept as the release [v1.0.0](https://github.com/nimaltd/sm25/releases/tag/v1.0.0), for a project that stays on it.
 
 | Was | Is now |
 |---|---|
