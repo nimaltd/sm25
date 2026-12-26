@@ -1,0 +1,59 @@
+# Read by libNIMA. See https://github.com/nimaltd/libNIMA
+#
+# The version is written here only. libNIMA makes src/sm25_version.h from it on
+# every install. The copy in the repository is for those who use the code without
+# libNIMA, and --lint says when the two differ.
+
+name: sm25
+version: 2.0.0
+version_header: src/sm25_version.h
+description: SM25 fingerprint module on a UART, to identify, verify and enroll fingers, on the STM32 HAL
+repository: https://github.com/nimaltd/fingerprint-sm25
+license: Apache-2.0
+
+# The projects it is installed into: STM32, made by CubeMX.
+platform: stm32
+
+# What this library is.
+# kind:     driver, middleware, rtos, protocol, filesystem, utility, bsp
+# category: sensor, storage, display, communication, wireless, rtos, timing,
+#           power, input, math, system
+kind: driver
+category: sensor
+
+# Capabilities this library gives other libraries. An RTOS would say [rtos].
+provides: []
+
+# What the project has to offer before this library works.
+requires:
+  libnima: 1.5.0       # the oldest libNIMA that reads this file
+  libraries:
+    - nimaltd/osal >= 1.1.0   # the mutex and osal_pause(), bare metal or RTOS
+  peripherals:
+    - type: uart
+      count: 1
+      note: one for each module, asynchronous, 115200 baud as it ships, 8 bits, no parity, with its global interrupt enabled
+
+stm32:
+  requires:
+    hal: true            # HAL UART, and the tick
+    cmsis: true          # PRIMASK
+    rtos: optional       # none, or FreeRTOS or ThreadX, set in osal_config.h
+    hal_modules: [uart]  # must be enabled in stm32xxxx_hal_conf.h
+    c_standard: c11
+
+# Every file keeps the path it has here, so src/ lands in the user's project
+# just as it sits.
+
+# There is no configuration file: sm25 has no settings.
+headers:
+  - src/sm25.h
+sources:
+  - src/sm25.c
+
+# Copied as they are, alongside the code.
+extras:
+  - LICENSE.md
+  - NOTICE
+  - README.md
+  - CHANGELOG.md
