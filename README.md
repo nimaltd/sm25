@@ -71,7 +71,11 @@ Only the files the library needs are copied into your project, and the zip is le
 
 Run the same command again. Every file is replaced, and one you changed is saved to a `.bak` file first. osal is updated only when sm25 needs a newer one, and your `osal_config.h` is kept.
 
-By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit from this repository's history to the same command.
+By default you get the newest code on `main`. To hold a project on one version, add `--ref` with a commit:
+
+```bash
+libnima nimaltd/fingerprint-sm25 --ref 0f1c07a
+```
 
 ### Or copy the files in by hand
 
